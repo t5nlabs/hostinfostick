@@ -1,0 +1,28 @@
+name: Problem
+description: Something does not operate as the README says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Remove private data first: computer names, addresses and serial numbers. For a security problem, see SECURITY.md."
+  - type: input
+    id: version
+    attributes: { label: Firmware version, description: "It is on the first line of the screen", placeholder: "0.4.5" }
+    validations: { required: true }
+  - type: dropdown
+    id: part
+    attributes:
+      label: "Which part?"
+      options: [Browser installer, Screen or button, Agent on Windows, Agent on Linux, USB drive, Documents]
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: System and browser, placeholder: "Windows 11, Chrome 159" }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps, description: "What did you do, what did you expect, and what occurred?" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: Log or message, render: text }

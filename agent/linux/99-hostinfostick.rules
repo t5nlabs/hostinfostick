@@ -1,0 +1,2 @@
+# From the drive of the Host Info Stick
+ACTION!="remove", SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="303a", ATTRS{product}=="HostInfoStick", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hostinfostick@%k.service"

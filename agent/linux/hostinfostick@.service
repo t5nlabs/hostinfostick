@@ -1,0 +1,14 @@
+# From the drive of the Host Info Stick
+[Unit]
+Description=Send the host name and IP address to the Host Info Stick on %I
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+ExecStart=/usr/local/sbin/hostinfostick-agent /dev/%I
+Restart=on-failure
+RestartSec=2
+DynamicUser=yes
+SupplementaryGroups=dialout
+ProtectHome=yes
+NoNewPrivileges=yes

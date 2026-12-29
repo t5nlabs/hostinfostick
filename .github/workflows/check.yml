@@ -1,0 +1,32 @@
+# Compiles the firmware and checks the USB drive file. It publishes nothing.
+name: Check
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: The USB drive file is new
+        run: |
+          python3 tools/make-drive.py
+          git diff --exit-code -- firmware/hostinfostick/drive.h
+      - name: The shell scripts have no syntax error
+        run: |
+          sh -n agent/linux/install.sh
+          sh -n agent/linux/hostinfostick-agent
+      - name: Install the compiler
+        run: |
+          curl -sSfL -o cli.tgz https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_64bit.tar.gz
+          echo "dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4  cli.tgz" | sha256sum -c
+          tar xzf cli.tgz -C "$RUNNER_TEMP" arduino-cli
+          "$RUNNER_TEMP/arduino-cli" core install esp32:esp32@4.0.0 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          "$RUNNER_TEMP/arduino-cli" lib install "GFX Library for Arduino@1.7.0"
+      - name: Compile
+        run: |
+          "$RUNNER_TEMP/arduino-cli" compile --warnings default --build-path "$RUNNER_TEMP/build" --fqbn esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=default,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB,PSRAM=opi firmware/hostinfostick

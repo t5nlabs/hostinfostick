@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install {{NAME}} | T5N Labs</title>
+<meta name="description" content="Write the {{NAME}} firmware to your board from the browser.">
+<meta name="theme-color" content="#050B17">
+<link rel="icon" href="brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="stylesheet" href="installer.css">
+<script type="module" src="esp-web-tools/install-button.js"></script>
+<script type="module" src="connect.js"></script>
+</head>
+<body>
+<header><a href="https://t5nlabs.com/"><img src="brand/logo.svg" width="210" height="47" alt="T5N Labs home page"></a></header>
+<main>
+<h1>Install {{NAME}}</h1>
+<p class="lede">This page writes version {{VERSION}} of the firmware to your board through USB. You do not need an account.</p>
+<div class="text">
+<p><strong>Board:</strong> Waveshare ESP32-S3-LCD-1.47, with the USB-A plug and no touch screen. Do not use a different board.</p>
+<p><strong>Browser:</strong> Google Chrome, Microsoft Edge, or Firefox 151 or later, on a computer.</p>
+<ol>
+<li>Connect the board to this computer. If the <strong>Run portable</strong> window is open, close it.</li>
+<li>Click <strong>Connect</strong>, and select the board in the list:
+<div class="wide"><table>
+<tr><th>Name in the list</th><th>Meaning</th></tr>
+<tr><td>HostInfoStick</td><td>The board has this firmware. The page starts write mode for you.</td></tr>
+<tr><td>USB JTAG/serial debug unit</td><td>The board is in write mode, or it is new.</td></tr>
+</table></div></li>
+<li>If the page tells you to click <strong>Connect</strong> again, do this, and select the name that it gives.</li>
+<li>Click <strong>Install {{NAME}}</strong>, and follow the instructions.</li>
+<li>When the installation is complete, disconnect the board and connect it again.</li>
+</ol>
+<p><button id="connect" type="button" disabled>Connect</button></p>
+<p id="status" role="status"></p>
+<esp-web-install-button manifest="manifest.json" hidden><button slot="activate" id="start" type="button">Start</button></esp-web-install-button>
+<h2>If the board is not in the list</h2>
+<ol>
+<li>Disconnect the board.</li>
+<li>Hold the BOOT button, and connect the board. Hold the button for 2 more seconds, then release it. The screen stays dark. This is correct.</li>
+<li>Click <strong>Connect</strong>.</li>
+</ol>
+<h2>What occurs</h2>
+<ul>
+<li>The firmware replaces the program that is on the board now.</li>
+<li>If you select <strong>Erase device</strong>, the saved settings are also deleted. For an update, you do not have to do this.</li>
+<li>When the board starts, the screen shows <strong>Waiting for agent</strong>, and a drive with the name {{DRIVE}} opens. Read README.txt on that drive for the next step.</li>
+</ul>
+<h2>If it does not operate</h2>
+<ul>
+<li>Connect the board directly, not through a hub.</li>
+<li>Linux: your user must have access to the serial port. On Debian and Ubuntu, this is the group <code>dialout</code>.</li>
+<li>The port is in use: close other programs that use the board.</li>
+</ul>
+</div>
+</main>
+<footer>
+<p>Licences: <a href="LICENSE.txt">the code (MIT)</a>, <a href="NAME-AND-LOGO.txt">the T5N Labs name and logo</a>, <a href="THIRD-PARTY-NOTICES.txt">the libraries</a></p>
+<p>Contact: <a href="mailto:labs@t5n.tech">labs@t5n.tech</a></p>
+</footer>
+</body>
+</html>

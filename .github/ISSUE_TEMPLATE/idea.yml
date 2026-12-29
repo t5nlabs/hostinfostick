@@ -1,0 +1,11 @@
+name: Idea
+description: A change or a new function
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: "Which problem does it solve?", description: "Describe the real situation" }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea }

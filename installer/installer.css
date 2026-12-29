@@ -1,0 +1,36 @@
+/* The same look as https://t5nlabs.com. The logo and the fonts are in brand/, so the page needs no other server. */
+@font-face { font-family: "Space Grotesk"; src: url("brand/space-grotesk-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Inter; src: url("brand/inter-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url("brand/inter-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --ink: #050B17; --panel: #09192B; --line: #22364d; --paper: #F4F9FE; --frost: #BCD2E7; --cyan: #00E4FF; --edge: clamp(1.25rem, 5vw, 5rem); }
+* { box-sizing: border-box; }
+html { background: var(--ink); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--frost); font: 400 1.0625rem/1.65 Inter, system-ui, sans-serif; }
+header { padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge) 0; }
+header img { display: block; width: clamp(150px, 16vw, 210px); height: auto; }
+header a { display: inline-block; }
+main { padding: clamp(2.5rem, 6vw, 5rem) var(--edge) clamp(3rem, 7vw, 6rem); }
+h1, h2 { margin: 0; color: var(--paper); font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700; text-wrap: balance; }
+h1 { max-width: 16ch; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -.045em; }
+h2 { margin: 2.5rem 0 .75rem; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -.025em; }
+.lede { max-width: 46ch; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; color: var(--paper); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.5; }
+.text { max-width: 44rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
+strong { color: var(--paper); }
+ol, ul { margin: 1rem 0; padding-left: 1.25rem; }
+li + li { margin-top: .5rem; }
+a { color: var(--cyan); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; border-radius: 2px; }
+.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+th, td { padding: .6rem 1rem .6rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+th, td:first-child { color: var(--paper); font-weight: 700; }
+button { min-height: 3rem; padding: .7rem 2rem; border: 0; border-radius: 6px; background: var(--cyan); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { background: var(--paper); }
+button:disabled { opacity: .5; cursor: default; }
+#status { min-height: 1.65rem; }
+#status.good, #status.warn { padding: 1.1rem 1.25rem; background: var(--panel); color: var(--paper); border: 1px solid var(--line); }
+#status.good { border-color: var(--cyan); }
+footer { padding: 2rem var(--edge) 3rem; border-top: 1px solid var(--line); font-size: .95rem; }
+footer p { margin: 0; }
+footer p + p { margin-top: 1rem; }

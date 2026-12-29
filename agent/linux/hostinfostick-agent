@@ -1,0 +1,43 @@
+#!/bin/sh
+# Host Info Stick agent for Linux. From the drive of the Host Info Stick.
+# Usage: hostinfostick-agent /dev/ttyACM0
+# Sends the host name and the IP address, and sends them again if they change.
+DEV=$1
+[ -c "$DEV" ] || { echo "No device: $DEV" >&2; exit 1; }
+
+get_ip() {
+  # The source address of the default route. No packet is sent.
+  ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([0-9.]*\).*/\1/p' | head -n 1
+}
+
+# The board was disconnected: a usual end, not a fault.
+stop_if_gone() {
+  sleep 1
+  [ -c "$DEV" ] || { echo "Board disconnected"; exit 0; }
+}
+
+exec 3<>"$DEV" || exit 1
+# min 0 time 30: a read ends after 3 seconds without data.
+stty 115200 raw -echo -hupcl min 0 time 30 <&3 || exit 1
+sent=
+while [ -c "$DEV" ]; do
+  ip=$(get_ip)
+  info="$(uname -n) ${ip:-No-IP-address}"
+  if [ "$info" != "$sent" ]; then
+    printf 'INFO %s\n' "$info" 2>/dev/null >&3 || { stop_if_gone; exit 1; }
+    # Read with the shell itself. Under systemd the port is the control terminal,
+    # and Linux stops a background program (such as "timeout head") that reads it.
+    answer=
+    IFS= read -r answer <&3
+    if [ "$(printf %s "$answer" | tr -d '\r')" = "OK INFO" ]; then
+      sent=$info
+      echo "Sent: $info"
+    else
+      echo "No answer from the board" >&2
+      stop_if_gone
+      continue
+    fi
+  fi
+  sleep 15
+done
+echo "Board disconnected"
