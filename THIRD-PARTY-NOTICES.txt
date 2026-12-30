@@ -12,8 +12,8 @@ The compiled firmware contains parts of this software:
   GFX Library for Arduino 1.7.0        BSD, Adafruit Industries and others
     https://github.com/moononournation/Arduino_GFX
 
-You can change these libraries and compile the firmware again. The README gives
-the versions and the command.
+You can change these libraries and compile the firmware again. DEVELOPMENT.md in
+the source gives the versions and the command.
 
 The browser installer contains this software:
 
