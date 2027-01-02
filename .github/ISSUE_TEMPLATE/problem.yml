@@ -7,7 +7,7 @@ body:
       value: "Remove private data first: computer names, addresses and serial numbers. For a security problem, see SECURITY.md."
   - type: input
     id: version
-    attributes: { label: Firmware version, description: "It is on the first line of the screen", placeholder: "0.4.5" }
+    attributes: { label: Firmware version, description: "It is on the first line of the screen", placeholder: "0.4.6" }
     validations: { required: true }
   - type: dropdown
     id: part

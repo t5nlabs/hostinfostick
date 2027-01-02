@@ -21,7 +21,7 @@
 #include "USB.h"
 #include "USBCDC.h"
 #include "esp32-hal-tinyusb.h"
-#define FW_VERSION "0.4.5"   // before layout.h, because the screen title shows it
+#define FW_VERSION "0.4.6"   // before layout.h, because the screen title shows it
 #include "layout.h"
 #include "splash.h"
 #include "USBMSC.h"

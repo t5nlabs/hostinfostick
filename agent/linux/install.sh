@@ -47,5 +47,17 @@ install -m 0644 "hostinfostick@.service" "$S" &&
 install -m 0644 99-hostinfostick.rules "$U" || { echo "The installation failed."; exit 1; }
 systemctl daemon-reload
 udevadm control --reload
-P=$(port) && systemctl restart "hostinfostick@$P.service"
-echo "The agent is installed. Look at the screen of the Host Info Stick."
+P=$(port) || { echo "The agent is installed. Now connect the Host Info Stick."; exit 0; }
+# The board is already connected: use the new rule for its port, then start the agent again.
+udevadm trigger --action=change --name-match="/dev/$P"
+udevadm settle --timeout=10
+systemctl reset-failed "hostinfostick@$P.service" 2>/dev/null
+systemctl restart "hostinfostick@$P.service"
+sleep 5
+if systemctl is-active --quiet "hostinfostick@$P.service"; then
+  echo "The agent is installed. Look at the screen of the Host Info Stick."
+else
+  echo "The agent is installed, but it does not operate. Its last messages:"
+  journalctl -u "hostinfostick@$P.service" -n 5 --no-pager
+  exit 1
+fi

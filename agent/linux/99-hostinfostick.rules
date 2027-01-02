@@ -1,2 +1,3 @@
 # From the drive of the Host Info Stick
-ACTION!="remove", SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="303a", ATTRS{product}=="HostInfoStick", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hostinfostick@%k.service"
+# The group is necessary: the rule of openocd gives all boards with this USB ID to the group plugdev.
+ACTION!="remove", SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="303a", ATTRS{product}=="HostInfoStick", ENV{ID_MM_DEVICE_IGNORE}="1", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hostinfostick@%k.service", GROUP="dialout", MODE="0660"

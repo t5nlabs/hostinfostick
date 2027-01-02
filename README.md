@@ -51,16 +51,14 @@ On a Linux server with no desktop, you must connect the drive by hand first. Rea
 
 The name and the address show on the screen after some seconds. You can also use the stick without an installation: see `README.txt` on the drive.
 
-## Known problem in version 0.4.5
+## If you have version 0.4.5 or earlier
 
-On a Raspberry Pi OS desktop, the agent does not show the name and the address. The log says `cannot create /dev/ttyACM0: Permission denied`. This can also occur on other Linux computers that have the package `openocd`: its USB rule gives the port to a different group. We will correct this in the next version.
+On a Raspberry Pi OS desktop, the agent of version 0.4.5 does not show the name and the address. The log says `cannot create /dev/ttyACM0: Permission denied`. This can also occur on other Linux computers that have the package `openocd`. Version 0.4.6 corrects this:
 
-Until then, run this on the computer after the installation. Then disconnect the stick and connect it again:
+1. Update the stick from the [installer page](https://t5nlabs.com/projects/host-info-stick/install/). The stick keeps its settings.
+2. Install the agent again from the drive of the stick.
 
-```
-echo 'ACTION!="remove", SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="303a", ATTRS{product}=="HostInfoStick", GROUP="dialout", MODE="0660"' | sudo tee /etc/udev/rules.d/99-hostinfostick-group.rules
-sudo udevadm control --reload
-```
+If you made the file `/etc/udev/rules.d/99-hostinfostick-group.rules` as a workaround, you can delete it.
 
 ## Buttons and commands
 
@@ -81,7 +79,7 @@ Do not hold BOOT while you connect the stick. The chip then goes into write mode
 | Full installation by one other person | Windows: 3 minutes, no problems |
 | Browser installer | Chrome, Edge and Firefox on Windows |
 | Restart of the computer | The Windows agent starts again by itself |
-| Problem | Raspberry Pi OS desktop, tested on 2027-01-01: see **Known problem in version 0.4.5** |
+| Raspberry Pi OS desktop | The Linux agent and installer of version 0.4.6, on 2027-01-01: installation, restart of the stick, removal |
 | Not tested | Other systems |
 | Does not operate | The browser installer in DuckDuckGo for Windows |
 
