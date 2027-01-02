@@ -34,3 +34,12 @@ button:disabled { opacity: .5; cursor: default; }
 footer { padding: 2rem var(--edge) 3rem; border-top: 1px solid var(--line); font-size: .95rem; }
 footer p { margin: 0; }
 footer p + p { margin-top: 1rem; }
+/* The character is in the empty space at the right of the text. Its other styles are in brand/character.css */
+@media (min-width: 1100px) { main { position: relative; } main > .character { position: absolute; top: clamp(2.5rem, 6vw, 5rem); bottom: 3rem; left: calc(var(--edge) + 47rem); width: 14rem; margin: 0; } main > .character details { position: sticky; top: 2rem; } }
+/* The table of contents */
+.contents { max-width: 44rem; margin-top: 2rem; padding: .85rem 1.1rem; background: var(--panel); }
+.contents p { margin: 0; color: var(--paper); font-weight: 700; }
+.contents ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.contents a { color: var(--frost); text-decoration: none; }
+.contents a:hover { color: var(--cyan); text-decoration: underline; }
+.text, .text h2 { scroll-margin-top: 1.5rem; }

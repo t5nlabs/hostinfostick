@@ -10,7 +10,7 @@ With the agent on the computer, the screen shows the name and the address (pictu
 
 Use it on a server or a mini PC that has no monitor. A small program on the computer, the agent, sends the name and the address to the stick through USB. The installer of the agent is on the stick.
 
-A [T5N Labs](https://t5nlabs.com) project.
+A [T5N Labs](https://t5nlabs.com) project. [Read the article](https://t5nlabs.com/articles/usb-stick-shows-which-server/): why we built it, how it works and its limits.
 
 ## What it does
 
@@ -47,7 +47,20 @@ The versions of the board with a touch screen and the version 1.47B are differen
 | Windows | Open `Install.cmd`, and approve the administrator prompt | `Remove.cmd` |
 | Linux | `sudo sh install.sh` in the folder `linux` | `sudo sh install.sh --remove` |
 
+On a Linux server with no desktop, you must connect the drive by hand first. Read `README.txt` on a different computer before you start: it has the commands.
+
 The name and the address show on the screen after some seconds. You can also use the stick without an installation: see `README.txt` on the drive.
+
+## Known problem in version 0.4.5
+
+On a Raspberry Pi OS desktop, the agent does not show the name and the address. The log says `cannot create /dev/ttyACM0: Permission denied`. This can also occur on other Linux computers that have the package `openocd`: its USB rule gives the port to a different group. We will correct this in the next version.
+
+Until then, run this on the computer after the installation. Then disconnect the stick and connect it again:
+
+```
+echo 'ACTION!="remove", SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="303a", ATTRS{product}=="HostInfoStick", GROUP="dialout", MODE="0660"' | sudo tee /etc/udev/rules.d/99-hostinfostick-group.rules
+sudo udevadm control --reload
+```
 
 ## Buttons and commands
 
@@ -65,8 +78,10 @@ Do not hold BOOT while you connect the stick. The chip then goes into write mode
 |---|---|
 | Board | One Waveshare ESP32-S3-LCD-1.47 |
 | Agent | Windows 11 and Debian 13: installation, connection again, removal |
+| Full installation by one other person | Windows: 3 minutes, no problems |
 | Browser installer | Chrome, Edge and Firefox on Windows |
 | Restart of the computer | The Windows agent starts again by itself |
+| Problem | Raspberry Pi OS desktop, tested on 2027-01-01: see **Known problem in version 0.4.5** |
 | Not tested | Other systems |
 | Does not operate | The browser installer in DuckDuckGo for Windows |
 
@@ -88,4 +103,4 @@ To report a security problem, see [SECURITY.md](SECURITY.md).
 
 The code has the [MIT licence](LICENSE). Commercial use of the code is permitted.
 
-The licence does not include the T5N Labs name and logo. **You must not sell anything that has them:** see [NAME-AND-LOGO.md](NAME-AND-LOGO.md). [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) has the licences of the libraries.
+The licence does not include the T5N Labs name, logo and characters. **You must not sell anything that has them:** see [NAME-AND-LOGO.md](NAME-AND-LOGO.md). [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) has the licences of the libraries.

@@ -1,8 +1,10 @@
-# T5N Labs name and logo
+# T5N Labs name, logo and characters
 
-**You must not sell anything that has the T5N Labs name or logo.** This includes boards with this firmware, copies of the firmware, and products that are made from it.
+The characters are Ampelia, Rackford and Flickett: their names, pictures, 3D models and voices. In this notice, "logo" also means the characters.
 
-The MIT licence in `LICENSE` applies to the code. It does not apply to the T5N Labs name and logo. Copyright (c) 2026 T5N Labs. All rights reserved.
+**You must not sell anything that has the T5N Labs name, logo or characters.** This includes boards with this firmware, copies of the firmware, and products that are made from it.
+
+The MIT licence in `LICENSE` applies to the code. It does not apply to the T5N Labs name, logo and characters. Copyright (c) 2026 T5N Labs. All rights reserved.
 
 ## Permitted
 
@@ -17,6 +19,7 @@ Remove the T5N Labs name and logo from the product, its package and its advertis
 - Replace the logo in `firmware/hostinfostick/logo.h`. `tools/make-logo.py` makes a new file from your picture.
 - Change the USB manufacturer name `T5N Labs` and the drive vendor name in `firmware/hostinfostick/hostinfostick.ino`.
 - Replace the logo in `installer/brand/`, and the name in `installer/index.html`.
+- Remove the files of the character (`ampelia-*`, `character.css` and `character.js`) from `installer/brand/`, and its part (`<aside class="character">`) from `installer/index.html`.
 - Change the text "Made by T5N Labs" in `drive/README.txt`. Then run `tools/make-drive.py`, and compile the firmware again.
 
 One exception: the MIT licence tells you to keep the copyright line and the licence text of `LICENSE` with the code. Keep them there, but do not use the name in a different place.

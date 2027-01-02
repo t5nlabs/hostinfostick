@@ -1,0 +1,48 @@
+/* The character at the side of a page. The installer pages have a copy of this file. */
+.character{width:5rem;margin:1.5rem 0 0 auto}
+.character summary{display:block;cursor:pointer;list-style:none}
+.character summary::-webkit-details-marker{display:none}
+.character img{display:block;width:100%;height:auto;margin:0}
+.character img+img,.character details[open] img:first-child{display:none}
+.character details[open] img+img{display:block}
+.character details p{max-width:none;margin:.75rem 0 0;padding:.75rem;background:var(--panel,#09192B);color:var(--frost,#BCD2E7);font-size:.95rem;line-height:1.45;overflow-wrap:break-word}
+.character strong{display:block;color:var(--paper,#F4F9FE)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.character img{transition:transform .2s}
+.character summary:hover img{transform:translateY(-4px) rotate(-3deg)}
+}
+@media(prefers-reduced-motion:no-preference){.character details[open] img{animation:character-hop .5s 1}}
+@keyframes character-hop{40%{transform:translateY(-10px)}}
+@media(max-width:1099px){
+.character:has(details[open]){width:min(18rem,80vw)}
+.character details[open] summary{width:5rem;margin-left:auto}
+}
+@media(min-width:1100px){
+.character summary{width:min(100%,9rem)}
+.page{position:relative}
+.page>.character{position:absolute;top:clamp(2.5rem,6vw,5rem);bottom:3rem;left:calc(100% - var(--edge) + 2rem);width:min(14rem,calc(50vw - 26rem));margin:0}
+.page>.character details{position:sticky;top:2rem}
+.side .character{width:auto;margin:1.5rem 0 0 1.5rem}
+.hero{position:relative}
+.hero>.character{position:absolute;right:var(--edge);top:clamp(3rem,8vw,6.5rem);width:14rem;margin:0}
+}
+/* The offer to help, the sleep and the knock on the glass of the monitor */
+.character summary{position:relative}
+.character .mark{position:absolute;min-width:1.5em;padding:.1em .35em;border-radius:1em;background:var(--cyan,#00E4FF);color:#050B17;font:700 clamp(.85rem,1.4vw,1.05rem)/1.3 var(--mono,monospace);text-align:center;white-space:nowrap;transform:translate(-50%,-60%);pointer-events:none}
+.character .mark[hidden],.character details[open] .mark{display:none}
+.knocks{overflow-x:hidden}
+.character .ring{display:none;position:absolute;width:150%;aspect-ratio:1;border:5px solid var(--cyan,#00E4FF);border-radius:50%;opacity:0;pointer-events:none}
+.knocks .character .ring{display:block}
+.character .sounds{display:block;margin:.6rem 0 0;padding:.35rem .6rem;min-height:1.9rem;border:1px solid var(--blue,#4DA3FF);border-radius:0;background:none;color:var(--frost,#BCD2E7);font:inherit;font-size:.85rem;cursor:pointer}
+.character .sounds:hover,.character .sounds:focus-visible{color:var(--paper,#F4F9FE);border-color:currentColor}
+/* The title of the section that the character speaks about */
+.spoken{text-decoration:underline;text-decoration-color:var(--cyan,#00E4FF);text-decoration-thickness:3px;text-underline-offset:.2em}
+/* While the page scrolls: character.js moves it on the screen, around the text and the pictures */
+.character.roams{width:auto}
+.character.roams details,.page>.character.roams details{position:fixed;left:0;top:0;z-index:6;pointer-events:none;will-change:transform}
+.character.roams summary,.character.roams details[open] summary{position:relative;width:100%;margin:0;transform-origin:50% 50%}
+.character.roams summary::after{content:"";position:absolute;inset:var(--t) var(--r) var(--b) var(--l);pointer-events:auto}
+.character.roams details p{position:absolute;margin:0;pointer-events:auto;box-shadow:0 0 0 1px #22364d,0 8px 30px #000a}
+.right-sidebar-container:has(.roams){z-index:2}
+@media(prefers-reduced-motion:reduce){.character.roams details{transition:opacity .2s}}
+@media print{.character{display:none}}

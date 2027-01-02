@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#050B17">
 <link rel="icon" href="brand/icon-192.png" type="image/png" sizes="192x192">
 <link rel="stylesheet" href="installer.css">
+<link rel="stylesheet" href="brand/character.css">
 <script type="module" src="esp-web-tools/install-button.js"></script>
 <script type="module" src="connect.js"></script>
 </head>
@@ -16,7 +17,25 @@
 <main>
 <h1>Install {{NAME}}</h1>
 <p class="lede">This page writes version {{VERSION}} of the firmware to your board through USB. You do not need an account.</p>
-<div class="text">
+<aside class="character" aria-label="Ampelia">
+<details>
+<summary><img src="brand/ampelia-rest.webp" width="320" height="320" alt="Ampelia. Show a message"><img src="brand/ampelia-open.webp" width="320" height="320" alt="Ampelia. Close the message"></summary>
+<p><strong>Ampelia</strong><span>Is the board not in the list? Hold its BOOT button while you connect it.</span></p>
+<p hidden data-near="If the board is not in the list">The BOOT button puts the board in write mode. The dark screen is correct.</p>
+<p hidden data-near="What occurs">Is this an update? Then you do not have to select Erase device, and the board keeps its settings.</p>
+<p hidden data-near="If it does not operate">Try without the hub first. A direct connection removes one possible cause.</p>
+</details>
+</aside>
+<nav class="contents" aria-label="On this page">
+<p>On this page</p>
+<ul>
+<li><a href="#steps">Steps</a></li>
+<li><a href="#not-in-list">If the board is not in the list</a></li>
+<li><a href="#what-occurs">What occurs</a></li>
+<li><a href="#problems">If it does not operate</a></li>
+</ul>
+</nav>
+<div class="text" id="steps">
 <p><strong>Board:</strong> Waveshare ESP32-S3-LCD-1.47, with the USB-A plug and no touch screen. Do not use a different board.</p>
 <p><strong>Browser:</strong> Google Chrome, Microsoft Edge, or Firefox 151 or later, on a computer.</p>
 <ol>
@@ -34,19 +53,19 @@
 <p><button id="connect" type="button" disabled>Connect</button></p>
 <p id="status" role="status"></p>
 <esp-web-install-button manifest="manifest.json" hidden><button slot="activate" id="start" type="button">Start</button></esp-web-install-button>
-<h2>If the board is not in the list</h2>
+<h2 id="not-in-list">If the board is not in the list</h2>
 <ol>
 <li>Disconnect the board.</li>
 <li>Hold the BOOT button, and connect the board. Hold the button for 2 more seconds, then release it. The screen stays dark. This is correct.</li>
 <li>Click <strong>Connect</strong>.</li>
 </ol>
-<h2>What occurs</h2>
+<h2 id="what-occurs">What occurs</h2>
 <ul>
 <li>The firmware replaces the program that is on the board now.</li>
 <li>If you select <strong>Erase device</strong>, the saved settings are also deleted. For an update, you do not have to do this.</li>
 <li>When the board starts, the screen shows <strong>Waiting for agent</strong>, and a drive with the name {{DRIVE}} opens. Read README.txt on that drive for the next step.</li>
 </ul>
-<h2>If it does not operate</h2>
+<h2 id="problems">If it does not operate</h2>
 <ul>
 <li>Connect the board directly, not through a hub.</li>
 <li>Linux: your user must have access to the serial port. On Debian and Ubuntu, this is the group <code>dialout</code>.</li>
@@ -55,7 +74,8 @@
 </div>
 </main>
 <footer>
-<p>Licences: <a href="LICENSE.txt">the code (MIT)</a>, <a href="NAME-AND-LOGO.txt">the T5N Labs name and logo</a>, <a href="THIRD-PARTY-NOTICES.txt">the libraries</a></p>
+<p><a href="https://t5nlabs.com/accounts/">Official accounts</a>, <a href="https://t5nlabs.com/how-we-earn-money/">How we earn money</a>, <a href="https://t5nlabs.com/privacy/">Privacy</a></p>
+<p>Licences: <a href="LICENSE.txt">the code (MIT)</a>, <a href="NAME-AND-LOGO.txt">the T5N Labs name, logo and characters</a>, <a href="THIRD-PARTY-NOTICES.txt">the libraries</a></p>
 <p>Contact: <a href="mailto:labs@t5n.tech">labs@t5n.tech</a></p>
 </footer>
 </body>
